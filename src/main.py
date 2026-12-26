@@ -42,7 +42,7 @@ while True:
         mostrar_tareas(tareas_para_mostrar)
     elif opcion == '3':
         try:
-            indice = int(input('Ingrese el número de la tarea a completar: ')) - 1
+            indice = int(input('Ingrese el número de la tarea a completar: '))
             resultado = completar_tarea(tareas, indice)
             if resultado == 0:
                 guardar_tareas(tareas, RUTA)
@@ -53,7 +53,7 @@ while True:
             print('Error: esa tarea no existe')
     elif opcion == '4':
         try:
-            indice = int(input('Ingrese el número de la tarea a eliminar: ')) - 1
+            indice = int(input('Ingrese el número de la tarea a eliminar: '))
             resultado = eliminar_tarea(tareas, indice)
             if resultado == 0:
                 guardar_tareas(tareas, RUTA)

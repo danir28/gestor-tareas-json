@@ -23,9 +23,10 @@ def test_agregar_tarea_titulo_vacio():
     assert resultado == 1
     assert len(tareas) == 0
 
-def test_listar_tareas():
-    tareas = [Tarea('Test')]
-    resultado = completar_tarea(tareas, 0)
+def test_completar_tareas():
+    tareas = []
+    agregar_tarea(tareas, "Test", "Descripción")
+    resultado = completar_tarea(tareas, tareas[0].numero)
     
     assert resultado == 0
     assert tareas[0].completada is True
@@ -51,4 +52,3 @@ def test_ordenar_por_prioridad():
     ordenadas = listar_tareas(tareas, ordenar_por='prioridad')
     
     assert ordenadas[0].titulo == 'B'
-    

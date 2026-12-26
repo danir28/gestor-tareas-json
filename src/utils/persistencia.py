@@ -13,6 +13,7 @@ def guardar_tareas(tareas: list, ruta: str) -> None:
             'descripcion': tarea.descripcion,
             'completada': tarea.completada,
             'prioridad': tarea.prioridad,
+            'numero': tarea.numero,
             'fecha_creacion': tarea.fecha_creacion.isoformat()
         })
 
@@ -31,15 +32,28 @@ def cargar_tareas(ruta: str) -> list:
         tarea = Tarea(
                 item['titulo'],
                 item.get('descripcion', ''),
-                item.get('prioridad', 'media')
+                item.get('prioridad', 'media'),
+                item.get('numero')
             )
         
         tarea.id = item.get('id', tarea.id)
+        tarea.numero = item.get('numero', tarea.numero)
         tarea.completada = item.get('completada', False)
         fecha_creacion = item.get('fecha_creacion')
         if fecha_creacion:
             tarea.fecha_creacion = datetime.fromisoformat(item['fecha_creacion'])
         
         tareas.append(tarea)
+    
+    mayor = 0
+       
+    for tarea in tareas:
+        if tarea.numero is not None and tarea.numero > mayor:
+            mayor = tarea.numero
+    
+    for tarea in tareas:
+        if tarea.numero is None:
+            mayor += 1
+            tarea.numero = mayor
         
     return tareas
